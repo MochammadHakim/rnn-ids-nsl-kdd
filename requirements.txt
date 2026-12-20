@@ -1,0 +1,10 @@
+# PyTorch CUDA 12.6; untuk CPU lihat README
+numpy==2.2.3
+pandas==3.1.2
+matplotlib==3.11.2
+scikit-learn==1.7.2
+torch==2.14.1
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.3.0
+jupyterlab

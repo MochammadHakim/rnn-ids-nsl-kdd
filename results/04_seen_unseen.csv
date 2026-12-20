@@ -1,0 +1,5 @@
+task,model,DR subtipe lama,DR subtipe baru
+2,Transformer saja,77.19916327204668,38.85333333333333
+2,Transformer + AE,82.02135858196631,49.86666666666667
+5,Transformer saja,88.13167455686447,49.76
+5,Transformer + AE,88.13167455686447,49.76

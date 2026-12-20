@@ -1,0 +1,77 @@
+{
+ "candidate": "adam_h20_w0.5",
+ "criterion": "macro_f1",
+ "cfg": {
+  "hidden": 20,
+  "opt": "adam",
+  "lr": 0.003,
+  "epochs": 40,
+  "sched": "cosine",
+  "wpow": 0.5
+ },
+ "table": [
+  {
+   "candidate": "paper_sgd",
+   "acc": 94.819,
+   "dr": 90.903,
+   "fpr": 0.238,
+   "macro_f1": 70.737,
+   "unseen_dr": 63.763,
+   "gain": 90.665
+  },
+  {
+   "candidate": "sgd_w0.5",
+   "acc": 93.553,
+   "dr": 90.912,
+   "fpr": 0.454,
+   "macro_f1": 71.357,
+   "unseen_dr": 63.465,
+   "gain": 90.458
+  },
+  {
+   "candidate": "sgd_w1.0",
+   "acc": 16.748,
+   "dr": 75.769,
+   "fpr": 74.688,
+   "macro_f1": 11.075,
+   "unseen_dr": 77.819,
+   "gain": 1.081
+  },
+  {
+   "candidate": "adam",
+   "acc": 94.73,
+   "dr": 90.434,
+   "fpr": 0.233,
+   "macro_f1": 72.419,
+   "unseen_dr": 61.851,
+   "gain": 90.201
+  },
+  {
+   "candidate": "adam_e10_w0.5",
+   "acc": 93.714,
+   "dr": 90.832,
+   "fpr": 1.574,
+   "macro_f1": 71.777,
+   "unseen_dr": 63.367,
+   "gain": 89.257
+  },
+  {
+   "candidate": "adam_wd_w0.5",
+   "acc": 94.265,
+   "dr": 91.594,
+   "fpr": 1.203,
+   "macro_f1": 74.253,
+   "unseen_dr": 66.238,
+   "gain": 90.391
+  },
+  {
+   "candidate": "adam_h20_w0.5",
+   "acc": 94.717,
+   "dr": 90.974,
+   "fpr": 0.708,
+   "macro_f1": 76.535,
+   "unseen_dr": 63.625,
+   "gain": 90.265
+  }
+ ]
+}

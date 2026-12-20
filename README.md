@@ -1,0 +1,89 @@
+# Deteksi Intrusi Jaringan dengan RNN pada NSL-KDD
+
+Tugas Besar mata kuliah Pembelajaran Mendalam untuk Teknik Elektro.
+Replikasi C. Yin, Y. Zhu, J. Fei, X. He, "A Deep Learning Approach for Intrusion Detection Using Recurrent Neural
+Networks," *IEEE Access*, 2017 (DOI [10.1109/ACCESS.2017.2762418](https://doi.org/10.1109/ACCESS.2017.2762418)),
+dilanjutkan optimasi dan satu metode pembanding.
+
+## Isi repository
+| Path | Isi |
+|---|---|
+| `data/` | `KDDTrain+.txt`, `KDDTest+.txt`, `KDDTest-21.txt` |
+| `notebooks/01_replication_paper.ipynb` | Replikasi dengan parameter paper |
+| `notebooks/02_parameter_tuning.ipynb` | Perubahan parameter training dan pencarian berbatas waktu |
+| `notebooks/03_proposed_optimization.ipynb` | Metode usulan: RNN teroptimasi, ablasi, analisis FPR |
+| `notebooks/04_comparison_transformer_ae.ipynb` | Pembanding: Transformer + Autoencoder |
+| `results/` | Tabel (CSV/JSON) dan gambar yang dihasilkan notebook |
+
+Setiap notebook berdiri sendiri: import, load data, EDA, preprocessing, metrik, model, training, evaluasi, analisis.
+
+## Instalasi
+Diuji dengan Windows 11, Python 3.13.1, NVIDIA RTX 4060 Laptop.
+
+```bash
+git clone <url-repository>
+cd <nama-folder>
+python -m venv .venv
+# Windows:  .venv\Scripts\activate        Linux/macOS:  source .venv/bin/activate
+
+# GPU NVIDIA (CUDA 12.6):
+pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+# Tanpa GPU:  pip install torch==2.14.1
+
+pip install -r requirements.txt
+```
+
+## Menjalankan
+Interaktif:
+```bash
+jupyter lab            # buka folder notebooks/, lalu Run All satu per satu
+```
+Atau semuanya berurutan tanpa membuka Jupyter:
+```bash
+python run_all.py              # 01, 03, 04, 02
+python run_all.py 01           # satu notebook saja
+```
+Beberapa jam pada RTX 4060; di CPU jauh lebih lama. Model yang sudah dilatih disimpan di `results/cache/` dan tidak
+diulang. Hapus folder itu untuk melatih dari nol. Uji cepat (2 epoch, hasil tidak bermakna): set environment variable
+`RNNIDS_SMOKE=1`.
+
+## Parameter
+| | Replikasi (01) | Ubah parameter (02) | Usulan (03) |
+|---|---|---|---|
+| Hidden node | 80 | dicari (20-240) | biner 80, lima kelas 20 |
+| Optimizer | SGD | SGD (+momentum) | biner SGD, lima kelas Adam + cosine |
+| Learning rate | 0.1 / 0.5 | 0.5 dan variasi | 0.5 / 0.003 |
+| Epoch | 100 / 80 | 50-300 | 100 / 40 |
+| Lain | - | BPTT, jumlah stream | weight decay, bobot kelas, ensemble 5 seed, threshold 0.05 |
+
+Sama di semuanya: 122 fitur, 16 stream dan BPTT 8 (kecuali yang diubah di 02), seed 0-4.
+
+Catatan penting: GPU tidak dijamin deterministik, jadi angka bisa berbeda tipis antar mesin. Konfigurasi di 02 dan
+learning rate 0.5 di 03 dipilih dengan melihat data uji (*test-informed*).
+
+## Dataset
+NSL-KDD, Canadian Institute for Cybersecurity, University of New Brunswick:
+<https://www.unb.ca/cic/datasets/nsl.html>. M. Tavallaee, E. Bagheri, W. Lu, A. A. Ghorbani, "A detailed analysis of
+the KDD CUP 99 data set," IEEE CISDA, 2009.
+
+## Atribusi
+- Metode dasar: Yin et al. (2017).
+- Arsitektur Transformer pembanding dirujuk ke Aggul (2026), *Frontiers in Big Data*, DOI 10.3389/fdata.2026.1934235.
+- Kode disusun dengan bantuan AI generatif (Claude).
+
+## Anggota dan kontribusi
+| Nama | Bagian |
+|---|---|
+| Mochammad Hakim Al Irsyad | Replikasi dan perubahan parameter |
+| Siti Nurhayati Syafaningrum | Optimasi metode usulan |
+| Putri Aqilah Mumtaz | Metode pembanding |
+
+## Hasil utama (`KDDTest+`, acc / DR / FPR dalam %)
+| Model | Biner | Lima kelas |
+|---|---|---|
+| Paper | 83.28 / 72.95 / 3.07 | 81.29 / 73.12 / 3.44 |
+| Replikasi (5 seed) | 79.00 / 68.67 / 7.35 | 76.22 / 65.13 / 4.72 |
+| Usulan RNN | 84.38 / 79.04 / 8.56 | 76.69 / 67.48 / 6.42 |
+| Transformer + AE | 81.13 / 72.63 / 7.64 | 82.58 / 76.92 / 4.38 |
+
+FPR makin rendah makin baik. Usulan biner bergantung pada urutan record (57.46 / 85.10 / 79.08 bila state di-reset).

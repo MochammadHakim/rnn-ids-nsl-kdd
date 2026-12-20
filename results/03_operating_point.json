@@ -1,0 +1,9 @@
+{
+ "serangan tambahan tertangkap": 781,
+ "alarm palsu tambahan": 533,
+ "rasio biaya impas (alarm palsu per serangan lolos)": 0.6824583866837388,
+ "AUC usulan": 0.9006070055637295,
+ "AUC tanpa weight decay": 0.9300089624352467,
+ "MCC paper": 0.6992927619908462,
+ "MCC usulan": 0.6982640042447897
+}
