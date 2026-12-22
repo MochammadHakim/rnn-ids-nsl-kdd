@@ -13,6 +13,7 @@ dilanjutkan optimasi dan satu metode pembanding.
 | `notebooks/02_parameter_tuning.ipynb` | Perubahan parameter training dan pencarian berbatas waktu |
 | `notebooks/03_proposed_optimization.ipynb` | Metode usulan: RNN teroptimasi, ablasi, analisis FPR |
 | `notebooks/04_comparison_transformer_ae.ipynb` | Pembanding: Transformer + Autoencoder |
+| `scripts/original_selection/` | Kode seleksi parameter metode usulan (validasi subtype-held-out) |
 | `results/` | Tabel (CSV/JSON) dan gambar yang dihasilkan notebook |
 
 Setiap notebook berdiri sendiri: import, load data, EDA, preprocessing, metrik, model, training, evaluasi, analisis.
@@ -43,9 +44,35 @@ Atau semuanya berurutan tanpa membuka Jupyter:
 python run_all.py              # 01, 03, 04, 02
 python run_all.py 01           # satu notebook saja
 ```
-Beberapa jam pada RTX 4060; di CPU jauh lebih lama. Model yang sudah dilatih disimpan di `results/cache/` dan tidak
-diulang. Hapus folder itu untuk melatih dari nol. Uji cepat (2 epoch, hasil tidak bermakna): set environment variable
+Beberapa jam pada RTX 4060; di CPU jauh lebih lama. Probabilitas prediksi dan metadata training disimpan di `results/cache/`; bukan bobot model.
+Hapus folder tersebut untuk menjalankan training dari nol. Uji cepat (2 epoch, hasil tidak bermakna): set environment variable
 `RNNIDS_SMOKE=1`.
+
+## Kode seleksi parameter usulan
+Kode di `scripts/original_selection/` adalah kode yang menghasilkan `results/selection_record/`:
+`rnn_ids_round3.py` (dua kelas), `rnn_ids_holdout.py` (lima kelas dan pembagian fold), dan `rnn_ids_final.py` (model,
+training, grid threshold).
+
+- Hanya `KDDTrain+` yang dipakai untuk memilih. Empat fold, masing-masing menahan satu kelompok subtipe serangan dari
+  data latih (`neptune` selalu ada di data latih). Data validasi adalah satu blok 25% berurutan ditambah semua record
+  subtipe yang ditahan; prediksi keempat fold digabung.
+- Kriteria: DR-FPR (dua kelas) dan macro-F1 (lima kelas). Grid threshold 0.05-0.95 dengan langkah 0.01.
+- Desain ini dipilih setelah terlihat selisih antara validasi blok biasa dan `KDDTest+`, dan lr 0.5 ditemukan dengan
+  melihat `KDDTest+`. Karena itu hasilnya *test-informed*.
+
+`rnn_ids_holdout.py select` juga memilih kandidat dua kelas dari putaran sebelumnya; untuk dua kelas, yang dipakai
+adalah hasil `rnn_ids_round3.py`.
+
+Hasil ditulis ke `scripts/original_selection/results_final/`; `rnn_ids_round3.py` juga melatih 5 seed konfigurasi
+terpilih dan mengevaluasinya pada data uji.
+
+Menjalankan ulang (training penuh dengan GPU; file prediksi per fold tidak disertakan), dari root repository:
+```bash
+# Windows:  set NSLKDD_DATA=data        Linux/macOS:  export NSLKDD_DATA=data
+python scripts/original_selection/rnn_ids_holdout.py cv
+python scripts/original_selection/rnn_ids_holdout.py select
+python scripts/original_selection/rnn_ids_round3.py
+```
 
 ## Parameter
 | | Replikasi (01) | Ubah parameter (02) | Usulan (03) |
