@@ -1,9 +1,9 @@
 # Deteksi Intrusi Jaringan dengan RNN pada NSL-KDD
 
-Tugas Besar mata kuliah Pembelajaran Mendalam untuk Teknik Elektro.
-Replikasi C. Yin, Y. Zhu, J. Fei, X. He, "A Deep Learning Approach for Intrusion Detection Using Recurrent Neural
-Networks," *IEEE Access*, 2017 (DOI [10.1109/ACCESS.2017.2762418](https://doi.org/10.1109/ACCESS.2017.2762418)),
-dilanjutkan optimasi dan satu metode pembanding.
+Tugas Besar mata kuliah Pembelajaran Mendalam untuk Teknik Elektro. Kami mereplikasi paper C. Yin, Y. Zhu, J. Fei,
+X. He, "A Deep Learning Approach for Intrusion Detection Using Recurrent Neural Networks," *IEEE Access*, 2017
+(DOI [10.1109/ACCESS.2017.2762418](https://doi.org/10.1109/ACCESS.2017.2762418)), lalu mencoba mengoptimasinya dan
+membandingkannya dengan satu metode lain.
 
 ## Daftar isi
 
@@ -22,16 +22,19 @@ dilanjutkan optimasi dan satu metode pembanding.
 
 ## Gambaran proyek
 
-Proyek ini mengembangkan sistem deteksi intrusi jaringan berbasis pembelajaran mendalam menggunakan dataset NSL-KDD. Model menerima fitur dari record koneksi jaringan dan memprediksi apakah koneksi normal atau merupakan serangan (klasifikasi biner), serta membedakan lima kelas: Normal, DoS, Probe, R2L, dan U2R.
+Proyek ini mendeteksi serangan pada jaringan memakai deep learning dan dataset NSL-KDD. Model membaca fitur dari satu record koneksi, lalu menjawab salah satu dari dua pertanyaan:
 
-Eksperimen mencakup empat tahap.
+- Apakah koneksi ini normal atau serangan? (klasifikasi biner)
+- Termasuk kelas apa: Normal, DoS, Probe, R2L, atau U2R? (klasifikasi lima kelas)
 
-1. **Replikasi paper (01).** Melatih RNN dengan konfigurasi acuan Yin et al. (2017) dan membandingkan hasilnya dengan paper.
-2. **Perubahan parameter (02).** Menguji pengaruh learning rate, ukuran hidden layer, dan konfigurasi training terhadap performa.
-3. **Method A — RNN teroptimasi (03).** Menguji regularisasi, pembobotan kelas, ensemble, dan threshold keputusan untuk meningkatkan deteksi serangan.
-4. **Method B — Transformer + Autoencoder (04).** Mengevaluasi arsitektur pembanding untuk melihat performa klasifikasi biner dan lima kelas.
+Eksperimennya ada empat tahap, masing-masing satu notebook.
 
-Setiap tahap mencakup preprocessing, pelatihan, evaluasi pada data uji, dan analisis hasil. Data latih menggunakan KDDTrain+, sedangkan KDDTest+ dan KDDTest-21 digunakan untuk evaluasi. Hasil akhir tersedia dalam [laporan PDF](docs/Laporan_RNN-IDS_NSL-KDD.pdf) dan [slide presentasi](docs/Presentasi_RNN-IDS_NSL-KDD.pptx).
+1. **Replikasi paper (01).** RNN dilatih dengan konfigurasi Yin et al. (2017), lalu hasilnya dibandingkan dengan paper.
+2. **Perubahan parameter (02).** Kami mengubah learning rate, ukuran hidden layer, dan konfigurasi training untuk melihat pengaruhnya.
+3. **Method A, RNN teroptimasi (03).** Kami mencoba regularisasi, pembobotan kelas, ensemble, dan threshold keputusan supaya lebih banyak serangan terdeteksi.
+4. **Method B, Transformer + Autoencoder (04).** Arsitektur pembanding untuk klasifikasi biner dan lima kelas.
+
+Model dilatih dengan KDDTrain+ dan diuji dengan KDDTest+ serta KDDTest-21. Hasil lengkapnya ada di [laporan PDF](docs/Laporan_RNN-IDS_NSL-KDD.pdf) dan [slide presentasi](docs/Presentasi_RNN-IDS_NSL-KDD.pptx).
 
 ## Isi repository
 | Path | Isi |
@@ -46,13 +49,13 @@ Setiap tahap mencakup preprocessing, pelatihan, evaluasi pada data uji, dan anal
 | `docs/Laporan_RNN-IDS_NSL-KDD.pdf` | Laporan eksperimen |
 | `docs/Presentasi_RNN-IDS_NSL-KDD.pptx` | Slide presentasi |
 
-Setiap notebook berdiri sendiri: import, load data, EDA, preprocessing, metrik, model, training, evaluasi, analisis.
+Setiap notebook bisa dibaca dan dijalankan sendiri. Urutan isinya: import, load data, EDA, preprocessing, metrik, model, training, evaluasi, dan analisis.
 
 ## 1. Instalasi
 
-Lingkungan eksperimen menggunakan Windows 11, Python 3.13.1, dan NVIDIA RTX 4060 Laptop. GPU NVIDIA mempercepat training. Notebook juga memilih CPU secara otomatis jika CUDA tidak tersedia, dengan waktu eksekusi lebih lama.
+Kami menjalankan eksperimen di Windows 11 dengan Python 3.13.1 dan NVIDIA RTX 4060 Laptop. Anda tidak wajib punya GPU. Kalau CUDA tidak tersedia, notebook otomatis memakai CPU, hanya saja prosesnya lebih lama.
 
-### Langkah 1 — Siapkan perangkat lunak
+### Langkah 1: Siapkan perangkat lunak
 
 - Instal [Python](https://www.python.org/downloads/) dan [Git](https://git-scm.com/downloads).
 - Buka PowerShell (Windows) atau Terminal (Linux/macOS).
@@ -63,26 +66,32 @@ python --version
 git --version
 ```
 
-Pada Linux/macOS, gunakan `python3` jika perintah `python` belum tersedia sebelum aktivasi virtual environment.
+Di Linux/macOS, kalau perintah `python` tidak dikenali, pakai `python3`. Setelah virtual environment aktif, `python` sudah bisa dipakai.
 
-### Langkah 2 — Unduh repository
+### Langkah 2: Unduh repository
 
-Jalankan perintah berikut untuk membuat salinan kerja khusus pengujian.
+Perintah berikut membuat salinan repository khusus untuk pengujian.
 
 ```bash
 git clone https://github.com/MochammadHakim/rnn-ids-nsl-kdd.git rnn-ids-nsl-kdd-uji
 cd rnn-ids-nsl-kdd-uji
 ```
 
-Jika menggunakan ZIP dari GitHub, ekstrak ZIP dan buka terminal di folder yang berisi `run_all.py`, `requirements.txt`, dan `data/`. Dataset telah disertakan.
+Kalau Anda mengunduh ZIP dari GitHub, ekstrak dulu, lalu buka terminal di folder yang berisi `run_all.py`, `requirements.txt`, dan `data/`. Dataset sudah ikut di dalamnya.
 
-### Langkah 3 — Buat dan aktifkan virtual environment
+### Langkah 3: Buat dan aktifkan virtual environment
 
 **Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+Kalau PowerShell menolak menjalankan script tersebut, jalankan perintah berikut, lalu ulangi aktivasi. Pengaturan ini hanya berlaku di jendela terminal yang sedang dibuka.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
 **Linux/macOS (Bash)**
@@ -92,34 +101,34 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Aktivasi berhasil jika muncul `(.venv)` pada awal prompt terminal.
+Kalau berhasil, tulisan `(.venv)` muncul di awal baris terminal.
 
-### Langkah 4 — Instal dependensi
+### Langkah 4: Instal dependensi
 
-Jika menggunakan GPU NVIDIA dengan CUDA 12.6, instal PyTorch sesuai lingkungan eksperimen.
+Kalau Anda punya GPU NVIDIA (CUDA 12.6), instal dulu PyTorch versi GPU.
 
 ```bash
 python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
 ```
 
-Kemudian instal dependensi proyek. Pengguna CPU dapat langsung menjalankan perintah berikut.
+Lalu instal dependensi proyek. Kalau tidak punya GPU, lewati perintah di atas dan langsung jalankan yang ini.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m ipykernel install --user --name python3 --display-name "Python 3 (RNN IDS)"
 ```
 
-Periksa apakah PyTorch dapat diimpor dan GPU terdeteksi.
+Terakhir, cek bahwa PyTorch bisa dipakai dan GPU terbaca.
 
 ```bash
 python -c "import torch; print(torch.__version__); print('CUDA:', torch.cuda.is_available())"
 ```
 
-`CUDA: True` menunjukkan GPU tersedia. `CUDA: False` berarti notebook akan menggunakan CPU.
+`CUDA: True` berarti GPU terbaca. `CUDA: False` berarti notebook akan memakai CPU.
 
 ## 2. Smoke test
 
-Smoke test adalah pengujian awal untuk memastikan alur program dapat berjalan dari membaca dataset, preprocessing, training singkat, evaluasi, hingga menyimpan hasil. Durasi training dipersingkat sehingga penguji dapat memeriksa fungsi notebook sebelum menjalankan eksperimen penuh.
+Smoke test adalah uji cepat untuk memastikan program jalan dari awal sampai akhir: membaca dataset, preprocessing, training, evaluasi, dan menyimpan hasil. Training-nya dibuat sangat singkat, jadi Anda bisa tahu ada yang rusak atau tidak sebelum menjalankan eksperimen penuh.
 
 | Aspek | Smoke test | Eksperimen penuh |
 |---|---|---|
@@ -129,13 +138,15 @@ Smoke test adalah pengujian awal untuk memastikan alur program dapat berjalan da
 | Transformer dan AE (04) | Maks. 2 epoch masing-masing | Maks. 80 dan 60 epoch dengan early stopping |
 | Output | `results_smoke/` | `results/` |
 
-### Langkah 1 — Pastikan instalasi selesai
+### Langkah 1: Pastikan instalasi selesai
 
-Ikuti [langkah instalasi](#1-instalasi). Terminal harus berada di root repository dan virtual environment harus aktif. Gunakan salinan kerja pengujian karena `run_all.py` menyimpan output sel ke file notebook.
+Ikuti dulu [langkah instalasi](#1-instalasi). Terminal harus berada di folder utama repository dan virtual environment harus aktif.
 
-### Langkah 2 — Jalankan satu notebook
+Pakai salinan khusus pengujian, karena `run_all.py` menimpa output di file notebook.
 
-Mulai dengan notebook 01 untuk menguji alur replikasi paper.
+### Langkah 2: Jalankan satu notebook
+
+Mulai dari notebook 01 (replikasi paper).
 
 **Windows (PowerShell)**
 
@@ -150,20 +161,20 @@ python run_all.py 01
 RNNIDS_SMOKE=1 python run_all.py 01
 ```
 
-Tunggu hingga terminal menampilkan pesan `selesai 01_replication_paper.ipynb (... menit)`. Waktu eksekusi bergantung pada perangkat dan jumlah konfigurasi yang diuji.
+Tunggu sampai muncul pesan `selesai 01_replication_paper.ipynb (... menit)`. Lamanya tergantung perangkat.
 
-### Langkah 3 — Periksa hasil
+### Langkah 3: Periksa hasil
 
 - Pastikan tidak ada exception atau traceback di terminal.
-- Buka notebook 01 dan periksa output awal yang memuat informasi perangkat dan `smoke: True`.
-- Buka folder `results_smoke/` dan periksa keberadaan `01_replication_test.csv`, `01_confusion_2class.png`, serta `01_confusion_5class.png`.
-- Buka CSV untuk melihat metrik dan gambar untuk melihat confusion matrix.
+- Buka `notebooks/01_replication_paper.ipynb` (misalnya lewat `jupyter lab`). Output awalnya memuat informasi perangkat dan `smoke: True`.
+- Buka folder `results_smoke/` dan pastikan ada `01_replication_test.csv`, `01_confusion_2class.png`, dan `01_confusion_5class.png`.
+- Buka file CSV untuk melihat metrik, dan file PNG untuk melihat confusion matrix.
 
-Jika seluruh langkah selesai, alur eksekusi notebook 01 berhasil diuji. Metrik dari smoke test hanya digunakan untuk memeriksa fungsi program.
+Kalau semuanya cocok, notebook 01 berjalan dengan baik.
 
-### Langkah 4 — Uji seluruh notebook
+### Langkah 4: Uji seluruh notebook
 
-Setelah notebook 01 berhasil, jalankan semua notebook melalui perintah berikut.
+Kalau notebook 01 sudah berhasil, jalankan semuanya.
 
 **Windows (PowerShell)**
 
@@ -179,23 +190,25 @@ Remove-Item Env:RNNIDS_SMOKE
 RNNIDS_SMOKE=1 python run_all.py
 ```
 
-Urutan eksekusi otomatis adalah 01, 03, 04, kemudian 02. Pastikan pesan `selesai` muncul untuk setiap notebook dan hasil uji tersedia di `results_smoke/`.
+Urutan jalannya 01, 03, 04, lalu 02. Pastikan pesan `selesai` muncul di terminal untuk setiap notebook dan hasilnya ada di `results_smoke/`.
 
-### Langkah 5 — Mengulang atau beralih ke eksperimen penuh
+### Langkah 5: Mengulang atau beralih ke eksperimen penuh
 
-Jika ingin mengulang smoke test dari awal, hapus cache di `results_smoke/cache/` melalui pengelola file. Pada PowerShell, nonaktifkan mode smoke dengan `Remove-Item Env:RNNIDS_SMOKE -ErrorAction SilentlyContinue`. Pada Bash, gunakan `unset RNNIDS_SMOKE`.
+Untuk mengulang smoke test dari nol, hapus folder `results_smoke/cache/` lewat File Explorer atau file manager.
 
-Hasil smoke test menggunakan training singkat dan tidak dapat digunakan untuk menilai akurasi final atau membandingkan performa dengan paper. Skrip seleksi parameter di `scripts/original_selection/` dijalankan secara terpisah.
+Sebelum pindah ke eksperimen penuh, matikan mode smoke. Di PowerShell: `Remove-Item Env:RNNIDS_SMOKE -ErrorAction SilentlyContinue`. Di Bash: `unset RNNIDS_SMOKE`.
+
+Angka dari smoke test jangan dipakai untuk menilai akurasi atau dibandingkan dengan paper, karena training-nya terlalu singkat. Skrip seleksi parameter di `scripts/original_selection/` dijalankan terpisah.
 
 ## 3. Replikasi eksperimen penuh
 
-### Langkah 1 — Siapkan mode penuh
+### Langkah 1: Siapkan mode penuh
 
-Selesaikan instalasi dan pastikan variabel lingkungan smoke test sudah dinonaktifkan. Untuk melatih ulang dari awal, hapus folder `results/cache/` jika tersedia. Cache menyimpan probabilitas prediksi dan metadata training.
+Pastikan instalasi selesai dan mode smoke sudah mati. Kalau ingin training ulang dari nol, hapus folder `results/cache/` (kalau ada). Folder ini menyimpan probabilitas prediksi dan metadata training.
 
-### Langkah 2 — Jalankan eksperimen
+### Langkah 2: Jalankan eksperimen
 
-Untuk mengikuti tahapan penelitian satu per satu, jalankan perintah berikut secara berurutan dan tunggu setiap perintah selesai.
+Jalankan satu per satu sesuai urutan penelitian. Tunggu tiap perintah selesai sebelum lanjut.
 
 ```bash
 python run_all.py 01
@@ -204,13 +217,13 @@ python run_all.py 03
 python run_all.py 04
 ```
 
-Alternatif untuk menjalankan semuanya secara otomatis adalah `python run_all.py` (urutan 01, 03, 04, 02).
+Atau jalankan semuanya sekaligus dengan `python run_all.py` (urutan 01, 03, 04, 02).
 
-Jika ingin mengikuti proses secara interaktif, jalankan `jupyter lab`, buka folder `notebooks/`, pilih kernel Python dari virtual environment, lalu gunakan **Run All Cells** untuk setiap notebook.
+Kalau ingin melihat prosesnya langsung, jalankan `jupyter lab`, buka folder `notebooks/`, pilih kernel Python dari virtual environment, lalu klik **Run All Cells** di tiap notebook.
 
-Training penuh memerlukan beberapa jam pada RTX 4060 dan dapat berlangsung jauh lebih lama pada CPU.
+Training penuh butuh beberapa jam di RTX 4060, dan jauh lebih lama di CPU.
 
-### Langkah 3 — Periksa dan bandingkan hasil
+### Langkah 3: Periksa dan bandingkan hasil
 
 | Notebook | File hasil utama di `results/` |
 |---|---|
@@ -219,7 +232,7 @@ Training penuh memerlukan beberapa jam pada RTX 4060 dan dapat berlangsung jauh 
 | 03 — Method A | `03_proposed_test.csv`, `03_ablation_binary.csv`, `03_ablation_five.csv` |
 | 04 — Method B | `04_transformer_results.csv` |
 
-Bandingkan nilai accuracy, detection rate (DR), dan false positive rate (FPR) dengan tabel [hasil utama](#hasil-utama). Periksa juga confusion matrix dan recall per kelas untuk mengetahui jenis serangan yang sulit dideteksi. Perbedaan kecil antarperangkat dapat terjadi karena komputasi GPU tidak selalu deterministik.
+Bandingkan accuracy, detection rate (DR), dan false positive rate (FPR) dengan tabel [hasil utama](#hasil-utama). Confusion matrix dan recall per kelas menunjukkan serangan mana yang sulit dideteksi. Angka Anda bisa sedikit berbeda, karena komputasi GPU tidak selalu deterministik.
 
 ## Kode seleksi parameter usulan
 Kode di `scripts/original_selection/` adalah kode yang menghasilkan `results/selection_record/`:
@@ -239,9 +252,9 @@ adalah hasil `rnn_ids_round3.py`.
 Hasil ditulis ke `scripts/original_selection/results_final/`; `rnn_ids_round3.py` juga melatih 5 seed konfigurasi
 terpilih dan mengevaluasinya pada data uji.
 
-Menjalankan ulang (training penuh dengan GPU; file prediksi per fold tidak disertakan), dari root repository:
+Untuk menjalankan ulang, gunakan perintah berikut dari folder utama repository. Prosesnya training penuh dengan GPU, dan file prediksi per fold tidak disertakan.
 ```bash
-# Windows:  set NSLKDD_DATA=data        Linux/macOS:  export NSLKDD_DATA=data
+# Windows (PowerShell):  $env:NSLKDD_DATA = "data"        Linux/macOS:  export NSLKDD_DATA=data
 python scripts/original_selection/rnn_ids_holdout.py cv
 python scripts/original_selection/rnn_ids_holdout.py select
 python scripts/original_selection/rnn_ids_round3.py
@@ -263,7 +276,12 @@ learning rate 0.5 di 03 dipilih dengan melihat data uji (*test-informed*).
 
 ## Hasil utama
 
-Evaluasi pada `KDDTest+` menggunakan accuracy (persentase prediksi benar), DR (persentase serangan yang terdeteksi), dan FPR (persentase koneksi normal yang keliru dianggap serangan). Seluruh angka dalam tabel dinyatakan dalam persen dengan urutan accuracy / DR / FPR.
+Semua angka diukur pada `KDDTest+`, dalam persen, dengan urutan accuracy / DR / FPR:
+
+- **Accuracy:** persentase prediksi yang benar.
+- **DR:** persentase serangan yang terdeteksi. Makin tinggi makin baik.
+- **FPR:** persentase koneksi normal yang salah dianggap serangan. Makin rendah makin baik.
+
 | Model | Biner | Lima kelas |
 |---|---|---|
 | Paper | 83.28 / 72.95 / 3.07 | 81.29 / 73.12 / 3.44 |
@@ -271,15 +289,17 @@ Evaluasi pada `KDDTest+` menggunakan accuracy (persentase prediksi benar), DR (p
 | Usulan RNN | 84.38 / 79.04 / 8.56 | 76.69 / 67.48 / 6.42 |
 | Transformer + AE | 81.13 / 72.63 / 7.64 | 82.58 / 76.92 / 4.38 |
 
-FPR makin rendah makin baik. Usulan biner bergantung pada urutan record (57.46 / 85.10 / 79.08 bila state di-reset).
+Perlu diperhatikan: hasil usulan biner bergantung pada urutan record. Kalau state di-reset, hasilnya menjadi 57.46 / 85.10 / 79.08.
 
 ## Kesimpulan
 
-Replikasi RNN menghasilkan akurasi 79,00% pada klasifikasi biner dan 76,22% pada klasifikasi lima kelas. Method A meningkatkan akurasi biner menjadi 84,38% dan detection rate menjadi 79,04%, dengan FPR sebesar 8,56%. Peningkatan kemampuan deteksi ini disertai lebih banyak alarm palsu dibandingkan paper acuan yang memiliki FPR 3,07%.
+Replikasi RNN mencapai akurasi 79,00% (biner) dan 76,22% (lima kelas), masih di bawah paper.
 
-Method B menghasilkan akurasi lima kelas tertinggi di antara model yang diuji, yaitu 82,58%, dengan DR 76,92% dan FPR 4,38%. Pada klasifikasi biner, Method A memberikan akurasi dan DR lebih tinggi daripada Method B. Pemilihan model bergantung pada kebutuhan sistem deteksi dan toleransi terhadap alarm palsu.
+Method A menaikkan akurasi biner menjadi 84,38% dan detection rate menjadi 79,04%. Konsekuensinya, alarm palsu lebih banyak: FPR 8,56%, sedangkan paper 3,07%.
 
-Evaluasi masih terbatas pada NSL-KDD. Sebagian eksplorasi parameter dilakukan dengan informasi hasil data uji, dan performa RNN biner sensitif terhadap urutan record. Karena itu, hasil optimasi memerlukan validasi independen sebelum digunakan untuk menilai generalisasi pada jaringan nyata.
+Method B punya akurasi lima kelas tertinggi di antara model yang kami uji, yaitu 82,58%, dengan DR 76,92% dan FPR 4,38%. Untuk klasifikasi biner, akurasi dan DR Method A lebih tinggi daripada Method B. Model mana yang dipilih tergantung kebutuhan sistem deteksinya dan seberapa banyak alarm palsu yang bisa diterima.
+
+Batasannya: kami hanya menguji pada NSL-KDD, sebagian parameter dipilih setelah melihat hasil data uji, dan RNN biner sensitif terhadap urutan record. Hasil optimasi ini masih perlu validasi independen sebelum bisa dianggap berlaku di jaringan nyata.
 
 ## Dataset
 NSL-KDD, Canadian Institute for Cybersecurity, University of New Brunswick:
