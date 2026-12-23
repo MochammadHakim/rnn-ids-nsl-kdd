@@ -31,7 +31,7 @@ Eksperimen mencakup empat tahap.
 3. **Method A — RNN teroptimasi (03).** Menguji regularisasi, pembobotan kelas, ensemble, dan threshold keputusan untuk meningkatkan deteksi serangan.
 4. **Method B — Transformer + Autoencoder (04).** Mengevaluasi arsitektur pembanding untuk melihat performa klasifikasi biner dan lima kelas.
 
-Setiap tahap mencakup preprocessing, pelatihan, evaluasi pada data uji, dan analisis hasil. Data latih menggunakan KDDTrain+, sedangkan KDDTest+ dan KDDTest-21 digunakan untuk evaluasi. Hasil akhir tersedia dalam [laporan PDF](laporan.pdf), [laporan Word](laporan.docx), dan [slide presentasi](presentasi.pptx).
+Setiap tahap mencakup preprocessing, pelatihan, evaluasi pada data uji, dan analisis hasil. Data latih menggunakan KDDTrain+, sedangkan KDDTest+ dan KDDTest-21 digunakan untuk evaluasi. Hasil akhir tersedia dalam [laporan PDF](docs/laporan.pdf), [laporan Word](docs/laporan.docx), dan [slide presentasi](docs/presentasi.pptx).
 
 ## Isi repository
 | Path | Isi |
@@ -43,8 +43,8 @@ Setiap tahap mencakup preprocessing, pelatihan, evaluasi pada data uji, dan anal
 | `notebooks/04_comparison_transformer_ae.ipynb` | Pembanding: Transformer + Autoencoder |
 | `scripts/original_selection/` | Kode seleksi parameter metode usulan (validasi subtype-held-out) |
 | `results/` | Tabel (CSV/JSON) dan gambar yang dihasilkan notebook |
-| `laporan.pdf`, `laporan.docx` | Laporan eksperimen |
-| `presentasi.pptx` | Slide presentasi |
+| `docs/laporan.pdf`, `docs/laporan.docx` | Laporan eksperimen |
+| `docs/presentasi.pptx` | Slide presentasi |
 
 Setiap notebook berdiri sendiri: import, load data, EDA, preprocessing, metrik, model, training, evaluasi, analisis.
 
