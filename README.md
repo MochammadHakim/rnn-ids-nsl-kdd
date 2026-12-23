@@ -31,7 +31,7 @@ Eksperimen mencakup empat tahap.
 3. **Method A — RNN teroptimasi (03).** Menguji regularisasi, pembobotan kelas, ensemble, dan threshold keputusan untuk meningkatkan deteksi serangan.
 4. **Method B — Transformer + Autoencoder (04).** Mengevaluasi arsitektur pembanding untuk melihat performa klasifikasi biner dan lima kelas.
 
-Setiap tahap mencakup preprocessing, pelatihan, evaluasi pada data uji, dan analisis hasil. Data latih menggunakan KDDTrain+, sedangkan KDDTest+ dan KDDTest-21 digunakan untuk evaluasi. Hasil akhir tersedia dalam [laporan PDF](docs/laporan.pdf), [laporan Word](docs/laporan.docx), dan [slide presentasi](docs/presentasi.pptx).
+Setiap tahap mencakup preprocessing, pelatihan, evaluasi pada data uji, dan analisis hasil. Data latih menggunakan KDDTrain+, sedangkan KDDTest+ dan KDDTest-21 digunakan untuk evaluasi. Hasil akhir tersedia dalam [laporan PDF](docs/Laporan_RNN-IDS_NSL-KDD.pdf) dan [slide presentasi](docs/Presentasi_RNN-IDS_NSL-KDD.pptx).
 
 ## Isi repository
 | Path | Isi |
@@ -43,8 +43,8 @@ Setiap tahap mencakup preprocessing, pelatihan, evaluasi pada data uji, dan anal
 | `notebooks/04_comparison_transformer_ae.ipynb` | Pembanding: Transformer + Autoencoder |
 | `scripts/original_selection/` | Kode seleksi parameter metode usulan (validasi subtype-held-out) |
 | `results/` | Tabel (CSV/JSON) dan gambar yang dihasilkan notebook |
-| `docs/laporan.pdf`, `docs/laporan.docx` | Laporan eksperimen |
-| `docs/presentasi.pptx` | Slide presentasi |
+| `docs/Laporan_RNN-IDS_NSL-KDD.pdf` | Laporan eksperimen |
+| `docs/Presentasi_RNN-IDS_NSL-KDD.pptx` | Slide presentasi |
 
 Setiap notebook berdiri sendiri: import, load data, EDA, preprocessing, metrik, model, training, evaluasi, analisis.
 
@@ -70,7 +70,7 @@ Pada Linux/macOS, gunakan `python3` jika perintah `python` belum tersedia sebelu
 Jalankan perintah berikut untuk membuat salinan kerja khusus pengujian.
 
 ```bash
-git clone -b rnn-ids-patch https://github.com/MochammadHakim/rnn-ids-nsl-kdd.git rnn-ids-nsl-kdd-uji
+git clone https://github.com/MochammadHakim/rnn-ids-nsl-kdd.git rnn-ids-nsl-kdd-uji
 cd rnn-ids-nsl-kdd-uji
 ```
 
