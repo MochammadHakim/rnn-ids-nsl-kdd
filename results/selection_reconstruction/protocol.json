@@ -1,0 +1,324 @@
+{
+  "status": "plan-only",
+  "historical_reproduction": false,
+  "dataset_sha256": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
+  "fold_seed": 41,
+  "classes": [
+    "Normal",
+    "DoS",
+    "R2L",
+    "U2R",
+    "Probe"
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "held_subtypes": [
+        "buffer_overflow",
+        "neptune",
+        "satan",
+        "warezclient"
+      ],
+      "train_counts": [
+        50507,
+        4713,
+        105,
+        22,
+        8023
+      ],
+      "validation_counts": [
+        16836,
+        41214,
+        890,
+        30,
+        3633
+      ],
+      "features": 117,
+      "fit_vocabulary_sizes": {
+        "protocol_type": 3,
+        "service": 65,
+        "flag": 11
+      }
+    },
+    {
+      "fold": 1,
+      "held_subtypes": [
+        "guess_passwd",
+        "ipsweep",
+        "rootkit",
+        "smurf"
+      ],
+      "train_counts": [
+        50507,
+        43281,
+        942,
+        42,
+        8057
+      ],
+      "validation_counts": [
+        16836,
+        2646,
+        53,
+        10,
+        3599
+      ],
+      "features": 122,
+      "fit_vocabulary_sizes": {
+        "protocol_type": 3,
+        "service": 70,
+        "flag": 11
+      }
+    },
+    {
+      "fold": 2,
+      "held_subtypes": [
+        "back",
+        "land",
+        "loadmodule",
+        "phf",
+        "portsweep",
+        "spy",
+        "warezmaster"
+      ],
+      "train_counts": [
+        50507,
+        44953,
+        969,
+        43,
+        8725
+      ],
+      "validation_counts": [
+        16836,
+        974,
+        26,
+        9,
+        2931
+      ],
+      "features": 121,
+      "fit_vocabulary_sizes": {
+        "protocol_type": 3,
+        "service": 70,
+        "flag": 10
+      }
+    },
+    {
+      "fold": 3,
+      "held_subtypes": [
+        "ftp_write",
+        "imap",
+        "multihop",
+        "nmap",
+        "perl",
+        "pod",
+        "teardrop"
+      ],
+      "train_counts": [
+        50508,
+        44834,
+        969,
+        49,
+        10163
+      ],
+      "validation_counts": [
+        16835,
+        1093,
+        26,
+        3,
+        1493
+      ],
+      "features": 122,
+      "fit_vocabulary_sizes": {
+        "protocol_type": 3,
+        "service": 70,
+        "flag": 11
+      }
+    }
+  ],
+  "candidates": {
+    "2": {
+      "base": {
+        "classes": 2,
+        "hidden": 80,
+        "lr": 0.5,
+        "epochs": 100,
+        "opt": "sgd",
+        "wd": 0.0,
+        "sched": "const",
+        "wpow": 0.0,
+        "streams": 16,
+        "bptt": 8
+      },
+      "cosine": {
+        "classes": 2,
+        "hidden": 80,
+        "lr": 0.5,
+        "epochs": 100,
+        "opt": "sgd",
+        "wd": 0.0,
+        "sched": "cosine",
+        "wpow": 0.0,
+        "streams": 16,
+        "bptt": 8
+      },
+      "wd1e-4": {
+        "classes": 2,
+        "hidden": 80,
+        "lr": 0.5,
+        "epochs": 100,
+        "opt": "sgd",
+        "wd": 0.0001,
+        "sched": "const",
+        "wpow": 0.0,
+        "streams": 16,
+        "bptt": 8
+      },
+      "h120": {
+        "classes": 2,
+        "hidden": 120,
+        "lr": 0.5,
+        "epochs": 100,
+        "opt": "sgd",
+        "wd": 0.0,
+        "sched": "const",
+        "wpow": 0.0,
+        "streams": 16,
+        "bptt": 8
+      },
+      "e50": {
+        "classes": 2,
+        "hidden": 80,
+        "lr": 0.5,
+        "epochs": 50,
+        "opt": "sgd",
+        "wd": 0.0,
+        "sched": "const",
+        "wpow": 0.0,
+        "streams": 16,
+        "bptt": 8
+      },
+      "w0.5": {
+        "classes": 2,
+        "hidden": 80,
+        "lr": 0.5,
+        "epochs": 100,
+        "opt": "sgd",
+        "wd": 0.0,
+        "sched": "const",
+        "wpow": 0.5,
+        "streams": 16,
+        "bptt": 8
+      }
+    },
+    "5": {
+      "paper_sgd": {
+        "classes": 5,
+        "hidden": 80,
+        "lr": 0.5,
+        "epochs": 80,
+        "opt": "sgd",
+        "wd": 0.0,
+        "sched": "const",
+        "wpow": 0.0,
+        "streams": 16,
+        "bptt": 8
+      },
+      "sgd_w0.5": {
+        "classes": 5,
+        "hidden": 80,
+        "lr": 0.5,
+        "epochs": 80,
+        "opt": "sgd",
+        "wd": 0.0,
+        "sched": "const",
+        "wpow": 0.5,
+        "streams": 16,
+        "bptt": 8
+      },
+      "sgd_w1.0": {
+        "classes": 5,
+        "hidden": 80,
+        "lr": 0.5,
+        "epochs": 80,
+        "opt": "sgd",
+        "wd": 0.0,
+        "sched": "const",
+        "wpow": 1.0,
+        "streams": 16,
+        "bptt": 8
+      },
+      "adam": {
+        "classes": 5,
+        "hidden": 80,
+        "lr": 0.003,
+        "epochs": 40,
+        "opt": "adam",
+        "wd": 0.0,
+        "sched": "cosine",
+        "wpow": 0.0,
+        "streams": 16,
+        "bptt": 8
+      },
+      "adam_e10_w0.5": {
+        "classes": 5,
+        "hidden": 80,
+        "lr": 0.003,
+        "epochs": 10,
+        "opt": "adam",
+        "wd": 0.0,
+        "sched": "cosine",
+        "wpow": 0.5,
+        "streams": 16,
+        "bptt": 8
+      },
+      "adam_wd_w0.5": {
+        "classes": 5,
+        "hidden": 80,
+        "lr": 0.003,
+        "epochs": 40,
+        "opt": "adam",
+        "wd": 0.0001,
+        "sched": "cosine",
+        "wpow": 0.5,
+        "streams": 16,
+        "bptt": 8
+      },
+      "adam_h20_w0.5": {
+        "classes": 5,
+        "hidden": 20,
+        "lr": 0.003,
+        "epochs": 40,
+        "opt": "adam",
+        "wd": 0.0,
+        "sched": "cosine",
+        "wpow": 0.5,
+        "streams": 16,
+        "bptt": 8
+      }
+    }
+  },
+  "threshold_grid": [
+    0.01,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "criterion_binary": "mean DR-FPR",
+  "criterion_five": "mean macro-F1",
+  "aggregation": "equal fold mean; probability ensemble across specified seeds",
+  "seeds": [
+    0
+  ],
+  "smoke": false,
+  "notes": "New assumptions; prior historical fold memberships, grid and candidate details unavailable; lr=0.5 is historically test-informed."
+}
